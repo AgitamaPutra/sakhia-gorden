@@ -1,3 +1,5 @@
+import { clientGallery } from './clientMedia.js'
+
 export const whatsappNumber = '6281313691785'
 export const business = {
   address: 'Jl. Pulau Misol GG XX No. 10, Dauh Puri Kauh, Denpasar Barat, Bali',
@@ -19,7 +21,7 @@ export const goals = [
   { id: 'ringkas', label: 'Jendela lebih ringkas', description: 'Praktis untuk ruang kerja', productId: 'blind', room: 'Ruang kerja', icon: 'blind' },
 ]
 
-export const gallery = [
+const originalGallery = [
   { photo: 'suite', title: 'Tenang, seperti kamar hotel.', category: 'Kamar tidur', productId: 'blackout', room: 'Kamar tidur', alt: 'Kamar tidur dengan gorden abu-abu, tempat tidur putih, dan furnitur kayu', detail: 'Palet netral dan gorden panjang menyatukan suasana kamar.' },
   { photo: 'vitrase', title: 'Cahaya masuk, suasana lembut.', category: 'Ruang tamu', productId: 'vitrase', room: 'Ruang tamu', alt: 'Cahaya alami melewati vitrase putih di antara gorden abu-abu', detail: 'Kombinasi vitrase putih dan gorden abu-abu untuk bukaan yang terang.' },
   { photo: 'krem', title: 'Warna hangat. Lipatan rapi.', category: 'Ruang tamu', productId: 'kain', room: 'Ruang keluarga', alt: 'Gorden krem pada ruang dengan lantai kayu terang', detail: 'Warna kain yang hangat berpadu dengan lantai bernuansa kayu.' },
@@ -33,6 +35,8 @@ export const gallery = [
   { photo: 'vertikal', title: 'Rapi dari ujung ke ujung.', category: 'Ruang tamu', productId: 'kain', room: 'Ruang keluarga', alt: 'Gorden abu-abu berlipat vertikal sepanjang dinding ruangan', detail: 'Lipatan panjang yang mengikuti bukaan lebar pada ruangan.' },
   { photo: 'ruang-keluarga', title: 'Satu ruang, banyak bukaan.', category: 'Ruang tamu', productId: 'kain', room: 'Ruang keluarga', alt: 'Gorden cokelat pada beberapa pintu kaca ruang keluarga', detail: 'Warna gorden yang konsisten untuk beberapa bukaan dalam satu ruang.' },
 ]
+
+export const gallery = [...clientGallery, ...originalGallery]
 
 export const faqs = [
   { question: 'Berapa harga gorden custom?', answer: 'Harga mengikuti ukuran jendela, jenis kain, jumlah lapisan, rel, dan kebutuhan pemasangan. Kirim foto serta ukuran perkiraan melalui formulir estimasi agar Sakhia dapat menyiapkan penawaran yang sesuai. Rincian biaya dikonfirmasi sebelum Anda memesan.' },

@@ -1,0 +1,173 @@
+{
+  "source": "Media dikirim klien melalui WhatsApp, 29 November 2026",
+  "assets": [
+    {
+      "file": "src/photos/client-ruang-makan-abu.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.44.jpeg",
+      "type": "photo",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "src/photos/client-gorden-cokelat-vitrase.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.45.jpeg",
+      "type": "photo",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "file": "src/photos/client-gorden-cokelat-tertutup.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.46.jpeg",
+      "type": "photo",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "file": "src/photos/client-kamar-dua-lapis.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.47 (1).jpeg",
+      "type": "photo",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "file": "src/photos/client-bukaan-lengkung.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.47.jpeg",
+      "type": "photo",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "file": "src/photos/client-kanopi-kolam-samping.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.48 (1).jpeg",
+      "type": "photo",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "src/photos/client-kanopi-kolam-depan.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.48.jpeg",
+      "type": "photo",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "src/photos/client-roller-blind-cokelat.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.49 (1).jpeg",
+      "type": "photo",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "src/photos/client-ruang-tamu-natural.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.49 (2).jpeg",
+      "type": "photo",
+      "width": 1600,
+      "height": 1066
+    },
+    {
+      "file": "src/photos/client-gorden-lengkung-pengikat.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.49.jpeg",
+      "type": "photo",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "file": "src/photos/client-kamar-vitrase-netral.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.50 (1).jpeg",
+      "type": "photo",
+      "width": 960,
+      "height": 921
+    },
+    {
+      "file": "src/photos/client-wooden-blind-lebar.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.50 (2).jpeg",
+      "type": "photo",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "file": "src/photos/client-gorden-abu-vitrase.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.50.jpeg",
+      "type": "photo",
+      "width": 720,
+      "height": 720
+    },
+    {
+      "file": "src/photos/client-kelambu-kamar.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.51 (1).jpeg",
+      "type": "photo",
+      "width": 720,
+      "height": 949
+    },
+    {
+      "file": "src/photos/client-vitrase-ruang-tamu.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.51 (2).jpeg",
+      "type": "photo",
+      "width": 720,
+      "height": 857
+    },
+    {
+      "file": "src/photos/client-wooden-blind-ramping.webp",
+      "original": "WhatsApp Image 2026-11-29 at 21.25.51.jpeg",
+      "type": "photo",
+      "width": 770,
+      "height": 1024
+    },
+    {
+      "file": "public/videos/gorden-ruang-interior.mp4",
+      "poster": "src/photos/video-gorden-ruang-interior.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.19.mp4",
+      "type": "video",
+      "duration": 33.28,
+      "bytes": 947640
+    },
+    {
+      "file": "public/videos/gorden-vitrase-bukaan-tinggi.mp4",
+      "poster": "src/photos/video-gorden-vitrase-bukaan-tinggi.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.38 (1).mp4",
+      "type": "video",
+      "duration": 29.8,
+      "bytes": 697730
+    },
+    {
+      "file": "public/videos/blind-area-luar.mp4",
+      "poster": "src/photos/video-blind-area-luar.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.38.mp4",
+      "type": "video",
+      "duration": 49.7,
+      "bytes": 4671243
+    },
+    {
+      "file": "public/videos/gorden-kamar.mp4",
+      "poster": "src/photos/video-gorden-kamar.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.39 (1).mp4",
+      "type": "video",
+      "duration": 58.443991,
+      "bytes": 2933141
+    },
+    {
+      "file": "public/videos/roller-blind.mp4",
+      "poster": "src/photos/video-roller-blind.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.39.mp4",
+      "type": "video",
+      "duration": 21.76,
+      "bytes": 1029355
+    },
+    {
+      "file": "public/videos/gorden-dan-vitrase.mp4",
+      "poster": "src/photos/video-gorden-dan-vitrase.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.40 (1).mp4",
+      "type": "video",
+      "duration": 54.403991,
+      "bytes": 1123303
+    },
+    {
+      "file": "public/videos/kelambu-kamar.mp4",
+      "poster": "src/photos/video-kelambu-kamar.webp",
+      "original": "WhatsApp Video 2026-11-29 at 21.23.40.mp4",
+      "type": "video",
+      "duration": 17.633333,
+      "bytes": 1501368
+    }
+  ]
+}

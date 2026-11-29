@@ -92,16 +92,52 @@ function SaveButton({ image, saved, onSave, className = '' }) {
 function Gallery({ onPhoto, saved, onSave }) {
   const [filter, setFilter] = useState('Semua')
   const [expanded, setExpanded] = useState(false)
-  const filtered = gallery.filter(image => filter === 'Semua' || (filter === 'Tersimpan' ? saved.includes(image.photo) : image.category === filter))
+  const categories = ['Semua', 'Video', ...new Set(gallery.map(image => image.category)), 'Tersimpan']
+  const videoCount = gallery.filter(image => image.video).length
+  const filtered = gallery.filter(image => {
+    if (filter === 'Semua') return true
+    if (filter === 'Video') return Boolean(image.video)
+    if (filter === 'Tersimpan') return saved.includes(image.photo)
+    return image.category === filter
+  })
   const visible = expanded || filter !== 'Semua' ? filtered : filtered.slice(0, 6)
   function setCategory(category) { setFilter(category); setExpanded(false) }
   return <section className="section gallery-section" id="pemasangan" aria-labelledby="gallery-title"><div className="shell">
-    <div className="section-heading"><div><p className="eyebrow">Dari jendela menjadi cerita</p><h2 id="gallery-title">Lihat hasilnya.<br /><em>Bayangkan di rumah Anda.</em></h2></div><div className="gallery-intro"><p>Foto asli pemasangan Sakhia. Simpan yang Anda suka, lalu jadikan referensi saat konsultasi.</p><span><Icon name="heart" /> Inspirasi tersimpan di perangkat Anda</span></div></div>
-    <div className="gallery-toolbar"><div className="gallery-filters" role="group" aria-label="Filter galeri">{['Semua', 'Ruang tamu', 'Kamar tidur', 'Blind', 'Tersimpan'].map(category => <button type="button" key={category} aria-pressed={filter === category} onClick={() => setCategory(category)}>{category === 'Tersimpan' && <Icon name="heart" />}{category}{category === 'Tersimpan' && <span className="saved-count" aria-live="polite">{saved.length}</span>}</button>)}</div><span className="gallery-count" aria-live="polite">{filtered.length} inspirasi</span></div>
-    <div className="gallery-grid">{visible.map((image, index) => <figure key={image.photo} className="gallery-tile"><div className="gallery-tile-photo"><button className="gallery-image" type="button" onClick={() => onPhoto({ images: visible, initialIndex: index })} aria-label={`Perbesar foto: ${image.title}`}><Photo photo={image.photo} alt={image.alt} /><span className="gallery-zoom"><Icon name="plus" /> Lihat detail</span></button><SaveButton image={image} saved={saved} onSave={onSave} /></div><figcaption><span>{image.category}</span><h3>{image.title}</h3></figcaption></figure>)}</div>
-    {visible.length === 0 && <div className="gallery-empty"><Icon name="heart" /><h3>Mulai koleksi inspirasi Anda.</h3><p>Ketuk ikon hati pada foto yang Anda sukai. Pilihan Anda bisa disertakan saat meminta estimasi.</p><button className="button ghost" type="button" onClick={() => setCategory('Semua')}>Jelajahi semua foto</button></div>}
-    {filter === 'Semua' && <div className="gallery-more"><button className="button ghost" type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Tampilkan lebih sedikit' : `Lihat semua ${gallery.length} inspirasi`}</button><p>{expanded ? 'Seluruh foto bersumber dari galeri Sakhia.' : 'Masih ada banyak sudut ruang untuk Anda temukan.'}</p></div>}
+    <div className="section-heading"><div><p className="eyebrow">Dari jendela menjadi cerita</p><h2 id="gallery-title">Lihat hasilnya.<br /><em>Bayangkan di rumah Anda.</em></h2></div><div className="gallery-intro"><p>Foto dan video asli dari Sakhia. Lihat detailnya, simpan yang Anda suka, lalu jadikan referensi saat konsultasi.</p><span><Icon name="heart" /> Inspirasi tersimpan di perangkat Anda</span></div></div>
+    <div className="gallery-toolbar">
+      <div className="gallery-filters" role="group" aria-label="Filter galeri">{categories.map(category => <button type="button" key={category} aria-pressed={filter === category} onClick={() => setCategory(category)}>
+        {category === 'Tersimpan' && <Icon name="heart" />}{category === 'Video' && <Icon name="play" />}{category}
+        {category === 'Video' && <span className="video-count">{videoCount}</span>}
+        {category === 'Tersimpan' && <span className="saved-count" aria-live="polite">{saved.length}</span>}
+      </button>)}</div>
+      <span className="gallery-count" aria-live="polite">{filtered.length} inspirasi</span>
+    </div>
+    <div className="gallery-grid">{visible.map((image, index) => <figure key={image.photo} className="gallery-tile">
+      <div className="gallery-tile-photo">
+        <button className={`gallery-image ${image.video ? 'gallery-video' : ''}`} type="button" onClick={() => onPhoto({ images: visible, initialIndex: index })} aria-label={`${image.video ? 'Putar video' : 'Perbesar foto'}: ${image.title}`}>
+          <Photo photo={image.photo} alt={image.alt} />
+          {image.video ? <><span className="gallery-play"><Icon name="play" /></span><span className="gallery-video-badge">Video</span><span className="gallery-duration">{image.duration}</span></> : <span className="gallery-zoom"><Icon name="plus" /> Lihat detail</span>}
+        </button>
+        <SaveButton image={image} saved={saved} onSave={onSave} />
+      </div>
+      <figcaption><span>{image.category}{image.video ? ' · Video' : ''}</span><h3>{image.title}</h3></figcaption>
+    </figure>)}</div>
+    {visible.length === 0 && <div className="gallery-empty"><Icon name="heart" /><h3>Mulai koleksi inspirasi Anda.</h3><p>Ketuk ikon hati pada foto atau video yang Anda sukai. Pilihan Anda bisa disertakan saat meminta estimasi.</p><button className="button ghost" type="button" onClick={() => setCategory('Semua')}>Jelajahi semua inspirasi</button></div>}
+    {filter === 'Semua' && <div className="gallery-more"><button className="button ghost" type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)}>{expanded ? 'Tampilkan lebih sedikit' : `Lihat semua ${gallery.length} inspirasi`}</button><p>{expanded ? 'Dokumentasi foto dan video dari Sakhia.' : 'Temukan lebih banyak foto, video, dan detail pemasangan.'}</p></div>}
   </div></section>
+}
+
+function GalleryMedia({ image }) {
+  const [failed, setFailed] = useState(false)
+  if (!image.video) return <Photo photo={image.photo} alt={image.alt} eager />
+  const videoUrl = `${import.meta.env.BASE_URL}videos/${image.video}`
+  return <>
+    <video className="gallery-player" controls playsInline preload="metadata" poster={photos['./photos/' + image.photo + '.webp']} aria-label={image.alt} onError={() => setFailed(true)}>
+      <source src={videoUrl} type="video/mp4" onError={() => setFailed(true)} />
+      Browser Anda belum mendukung pemutar video. <a href={videoUrl}>Buka file video</a>.
+    </video>
+    {failed && <p className="video-error" role="alert">Video belum dapat diputar. Periksa koneksi Anda atau <a href={videoUrl} target="_blank" rel="noopener noreferrer">buka file video</a>.</p>}
+  </>
 }
 
 function GalleryViewer({ images, initialIndex, saved, onSave, onClose, onQuote }) {
@@ -109,6 +145,8 @@ function GalleryViewer({ images, initialIndex, saved, onSave, onClose, onQuote }
   const image = images[index]
   useEffect(() => {
     function navigate(event) {
+      // Keep arrow keys available for the native video controls and text fields.
+      if (event.target instanceof Element && event.target.closest('video, input, textarea, select, [contenteditable]')) return
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault()
         setIndex(previous => (previous + (event.key === 'ArrowLeft' ? -1 : 1) + images.length) % images.length)
@@ -117,7 +155,14 @@ function GalleryViewer({ images, initialIndex, saved, onSave, onClose, onQuote }
     window.addEventListener('keydown', navigate)
     return () => window.removeEventListener('keydown', navigate)
   }, [images.length])
-  return <Modal titleId="gallery-caption" onClose={onClose} className="gallery-dialog"><div className="viewer-image"><Photo photo={image.photo} alt={image.alt} eager /><SaveButton image={image} saved={saved} onSave={onSave} /></div><div className="gallery-caption" aria-live="polite"><p className="eyebrow">{image.category} · {index + 1} / {images.length}</p><h3 id="gallery-caption">{image.title}</h3><p>{image.detail}</p><div className="viewer-actions"><button className="button primary" type="button" onClick={() => onQuote({ productId: image.productId, room: image.room, reference: image.title })}>Saya mau model seperti ini</button><div className="gallery-controls"><button className="button ghost" type="button" disabled={images.length < 2} onClick={() => setIndex((index - 1 + images.length) % images.length)}>Sebelumnya</button><button className="button ghost" type="button" disabled={images.length < 2} onClick={() => setIndex((index + 1) % images.length)}>Berikutnya</button></div></div></div></Modal>
+  return <Modal titleId="gallery-caption" onClose={onClose} className="gallery-dialog">
+    <div className="viewer-image"><GalleryMedia key={image.photo} image={image} /><SaveButton image={image} saved={saved} onSave={onSave} /></div>
+    <div className="gallery-caption" aria-live="polite"><p className="eyebrow">{image.category}{image.video ? ' · Video' : ''} · {index + 1} / {images.length}</p><h3 id="gallery-caption">{image.title}</h3><p>{image.detail}</p>
+      <div className="viewer-actions"><button className="button primary" type="button" onClick={() => onQuote({ productId: image.productId, room: image.room, reference: image.title })}>Saya mau model seperti ini</button>
+        <div className="gallery-controls"><button className="button ghost" type="button" disabled={images.length < 2} onClick={() => setIndex((index - 1 + images.length) % images.length)}>Sebelumnya</button><button className="button ghost" type="button" disabled={images.length < 2} onClick={() => setIndex((index + 1) % images.length)}>Berikutnya</button></div>
+      </div>
+    </div>
+  </Modal>
 }
 
 function About({ onQuote }) {
@@ -141,7 +186,7 @@ function Footer({ onPrivacy }) {
 }
 
 function Privacy({ onClose }) {
-  return <Modal titleId="privacy-title" onClose={onClose} className="privacy-dialog"><p className="eyebrow">Informasi pengunjung</p><h2 id="privacy-title">Privasi Anda.</h2><p>Formulir di website ini menyusun pesan konsultasi di browser Anda. Detail tidak dikirim oleh website ke server Sakhia. Saat memilih “Buka WhatsApp”, pesan diteruskan ke layanan WhatsApp untuk Anda tinjau dan kirim sendiri.</p><p>Foto favorit disimpan melalui penyimpanan lokal browser pada perangkat Anda. Anda dapat menghapusnya dengan menekan kembali ikon hati atau menghapus data situs di browser.</p><p>WhatsApp dan Google Maps adalah layanan eksternal dengan kebijakan privasi masing-masing. Informasi yang Anda kirim melalui WhatsApp digunakan untuk membahas konsultasi, penawaran, dan pesanan Anda.</p><a className="text-link" href={chatUrl} target="_blank" rel="noopener noreferrer">Hubungi Sakhia tentang data konsultasi</a></Modal>
+  return <Modal titleId="privacy-title" onClose={onClose} className="privacy-dialog"><p className="eyebrow">Informasi pengunjung</p><h2 id="privacy-title">Privasi Anda.</h2><p>Formulir di website ini menyusun pesan konsultasi di browser Anda. Detail tidak dikirim oleh website ke server Sakhia. Saat memilih “Buka WhatsApp”, pesan diteruskan ke layanan WhatsApp untuk Anda tinjau dan kirim sendiri.</p><p>Foto dan video favorit disimpan melalui penyimpanan lokal browser pada perangkat Anda. Anda dapat menghapusnya dengan menekan kembali ikon hati atau menghapus data situs di browser.</p><p>WhatsApp dan Google Maps adalah layanan eksternal dengan kebijakan privasi masing-masing. Informasi yang Anda kirim melalui WhatsApp digunakan untuk membahas konsultasi, penawaran, dan pesanan Anda.</p><a className="text-link" href={chatUrl} target="_blank" rel="noopener noreferrer">Hubungi Sakhia tentang data konsultasi</a></Modal>
 }
 
 function useSavedPhotos() {
